@@ -1,0 +1,24 @@
+# Core dependencies for OLMO2 manual fine-tuning
+torch>=2.0.0
+transformers>=4.57.0
+datasets>=2.0.0
+accelerate>=0.20.0
+peft>=0.4.0
+# ai2-olmo>=0.6.0  # Not needed for transformers-compatible version
+
+# Training and optimization
+wandb>=0.15.0
+tqdm>=4.65.0
+numpy>=1.24.0
+scipy>=1.10.0
+
+# Data processing
+tokenizers>=0.13.0
+safetensors>=0.3.0
+
+# Utilities
+pyyaml>=6.0
+pathlib2>=2.3.0
+
+# Optional: Flash attention for better performance
+# flash-attn>=2.0.0  # Uncomment if you want flash attention support

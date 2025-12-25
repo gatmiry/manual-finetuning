@@ -1,0 +1,42 @@
+# Configuration for OLMO2 instruction-tuned model fine-tuning
+model_name_or_path: allenai/OLMo-2-1124-7B-Instruct
+use_flash_attn: true
+tokenizer_name: allenai/OLMo-2-1124-7B-Instruct
+use_slow_tokenizer: true
+
+# Dataset configuration
+dataset_mixer:
+  allenai/tulu-3-sft-olmo-2-mixture: 1.0
+
+# Training parameters
+max_seq_length: 4096
+# max_train_samples: 10000  # Commented out to use full dataset
+preprocessing_num_workers: 8
+per_device_train_batch_size: 8
+gradient_accumulation_steps: 4
+learning_rate: 1.0e-05
+lr_scheduler_type: linear
+warmup_ratio: 0.03
+weight_decay: 0.0
+num_train_epochs: 10  # Extended training for better fine-tuning
+
+# Output and logging
+output_dir: /data/manual-finetuning/output
+with_tracking: false
+report_to: []
+logging_steps: 10
+checkpointing_steps: 500
+keep_last_n_checkpoints: 2
+
+# Model specific settings
+add_bos: true  # Required for OLMO models
+dataset_mix_dir: null
+hf_metadata_dataset: allenai/olmo-instruct-evals
+
+# Mixed precision and optimization
+bf16: true  # Re-enable bf16 for training stability
+dataloader_num_workers: 0  # Reduce workers to avoid multiprocessing issues
+remove_unused_columns: false
+save_strategy: steps
+save_steps: 500
+eval_strategy: no  # Disable evaluation for faster training
